@@ -6,7 +6,7 @@ Migration project for a legacy PHP CRM system:
 - **Frontend:** rebuild the server-rendered UI as a modern **Vue** single-page application (separate repository), backed by a JSON API.
 - All names in this document are generalized (neutral module and route names). No company, client or personal names appear here.
 
-Status: legacy structure inventoried from the existing codebase (static analysis). Target architecture below is the migration goal, not yet implemented.
+Status: legacy structure inventoried from the existing codebase (static analysis). Stages 1–2 are implemented on branch `dev`: Symfony 7 skeleton, controller skeletons for all 17 modules (94 routes, JSON stubs), route tests (119 tests / 524 assertions, controller line coverage 100% locally). Migration plan with stages, commits and test/coverage gates: `docs/MIGRATION_PLAN.md`. Target architecture below is the migration goal for later stages.
 
 ## Legacy architecture (as-is)
 
