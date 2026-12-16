@@ -6,7 +6,14 @@ Migration project for a legacy PHP CRM system:
 - **Frontend:** rebuild the server-rendered UI as a modern **Vue** single-page application (separate repository), backed by a JSON API.
 - All names in this document are generalized (neutral module and route names). No company, client or personal names appear here.
 
-Status: legacy structure inventoried from the existing codebase (static analysis). Stages 1–2 are implemented on branch `dev`: Symfony 7 skeleton, controller skeletons for all 17 modules (94 routes, JSON stubs), route tests (119 tests / 524 assertions, controller line coverage 100% locally). Migration plan with stages, commits and test/coverage gates: `docs/MIGRATION_PLAN.md`. Target architecture below is the migration goal for later stages.
+Status: legacy structure inventoried from the existing codebase (static analysis). Stages 1–2 are implemented on branch `dev`: Symfony 7 skeleton, controller skeletons for all 17 modules (94 routes, JSON stubs), route tests (119 tests / 524 assertions; controller stub routes at 100% line coverage locally, 2026-12-16 — stubs only, no business logic yet). Migration plan with stages, commits and test/coverage gates: `docs/MIGRATION_PLAN.md`. Target architecture below is the migration goal for later stages.
+
+## Quick start (backend skeleton, branch `dev`)
+
+    composer install
+    vendor/bin/phpunit
+
+Coverage (needs PCOV/Xdebug): `vendor/bin/phpunit --coverage-text=coverage.txt` — CI uploads the coverage report; hard coverage gates apply from stage 3 (see `docs/MIGRATION_PLAN.md`).
 
 ## Legacy architecture (as-is)
 
@@ -137,7 +144,7 @@ Route mapping principle (legacy → target):
 ## Migration outline
 
 1. Inventory (this document): modules, actions, routing convention.
-2. Symfony 7 skeleton: router, security (session → authenticator, impersonation as a first-class feature), Twig interim frontend.
+2. Symfony 7 skeleton + controller stubs (stages 1–2, done on `dev`); security/Twig interim UI follow in stage 5.
 3. Migrate module by module (start with pure CRUD directories), keeping URL compatibility where needed.
 4. API-first: versioned JSON endpoints consumed by the Vue frontend (separate repository).
 5. Notifications, PDF generation and statistics as services; tech actions become console commands.

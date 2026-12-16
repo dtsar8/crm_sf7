@@ -50,10 +50,10 @@ Tasks:
   API under `/api/v1/...`, integration endpoints under `/api/external/...`;
   Tech actions under `/tech/...` (to become console commands in stage 6).
 - Stub responses: JSON `{module, action, legacy, status: "skeleton"}` — no business logic yet.
-- Tests: `ModulesRouteTest` (WebTestCase) — one case per route group (≥ 35 assertions):
+- Tests: `ModulesRouteTest` (WebTestCase) — one case per route group (delivered: 119 tests / 524 assertions, all 94 routes):
   every module list route, sample CRUD routes for Users/Catalog/Trips, Trips sell + ticket-pdf,
   API + ExternalAPI routes, Tech routes. All must return HTTP 200 with the expected JSON shape.
-- Coverage gate: **100% of routes exercised by tests; controller line coverage ≥ 90%** (stubs make this attainable now).
+- Coverage gate: **100% of routes exercised by tests; controller line coverage ≥ 90%** (measured 2026-12-16: 100% of stub lines, 564/564; CI uploads the report, hard fail threshold from stage 3).
 
 Commits:
 
